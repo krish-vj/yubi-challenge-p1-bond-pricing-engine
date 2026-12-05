@@ -1,0 +1,7 @@
+go test fuzz v1
+float64(100)
+float64(0)
+float64(1.98)
+int(1)
+int(78)
+int(89)

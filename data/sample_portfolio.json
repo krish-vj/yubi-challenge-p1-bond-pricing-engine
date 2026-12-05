@@ -1,0 +1,217 @@
+{
+  "valuation_date": "2026-04-15",
+  "supply_shock_pct": 0.10,
+  "curves": {
+    "INR-GSEC": {
+      "name": "INR-GSEC",
+      "as_of_date": "2026-04-15",
+      "compounding": "SemiAnnual",
+      "interpolation": "LogLinearDiscount",
+      "points": [
+        {"tenor": "3M", "rate": 0.0645},
+        {"tenor": "6M", "rate": 0.0655},
+        {"tenor": "1Y", "rate": 0.0665},
+        {"tenor": "2Y", "rate": 0.0678},
+        {"tenor": "5Y", "rate": 0.0695},
+        {"tenor": "10Y", "rate": 0.0712},
+        {"tenor": "30Y", "rate": 0.0725}
+      ]
+    },
+    "USD-SOFR": {
+      "name": "USD-SOFR",
+      "as_of_date": "2026-04-15",
+      "compounding": "Continuous",
+      "interpolation": "MonotoneCubic",
+      "points": [
+        {"tenor": "3M", "rate": 0.0435},
+        {"tenor": "6M", "rate": 0.0428},
+        {"tenor": "1Y", "rate": 0.0415},
+        {"tenor": "2Y", "rate": 0.0402},
+        {"tenor": "5Y", "rate": 0.0412},
+        {"tenor": "10Y", "rate": 0.0430}
+      ]
+    }
+  },
+  "bonds": [
+    {
+      "id": "IN-GSEC-718-2033",
+      "isin": "IN0020230085",
+      "issuer": "Government of India",
+      "currency": "INR",
+      "type": "Fixed",
+      "face_value": 1000.0,
+      "issue_date": "2023-08-14",
+      "maturity_date": "2033-08-14",
+      "coupon_rate": 0.0718,
+      "frequency": 2,
+      "day_count": "30E/360",
+      "business_day_conv": "Following",
+      "calendar": "RBI-MUMBAI",
+      "settlement_lag": 1,
+      "curve_name": "INR-GSEC",
+      "quote": {"yield": 0.0705},
+      "demand": {
+        "model": "EmpiricalOrderBook",
+        "target_supply": 800.0,
+        "orders": [
+          {"price": 99.50, "quantity": 1115.0},
+          {"price": 100.00, "quantity": 1060.0},
+          {"price": 100.50, "quantity": 1005.0},
+          {"price": 101.00, "quantity": 958.0},
+          {"price": 101.50, "quantity": 912.0},
+          {"price": 102.00, "quantity": 868.0},
+          {"price": 102.50, "quantity": 825.0}
+        ]
+      }
+    },
+    {
+      "id": "YUBI-NCD-AAA-2029",
+      "isin": "INE000A01012",
+      "issuer": "Yubi Infra Finance Ltd",
+      "currency": "INR",
+      "type": "Fixed",
+      "face_value": 100000.0,
+      "issue_date": "2024-06-15",
+      "maturity_date": "2029-06-15",
+      "coupon_rate": 0.0865,
+      "frequency": 4,
+      "day_count": "ACT/365F",
+      "business_day_conv": "ModifiedFollowing",
+      "calendar": "RBI-MUMBAI",
+      "curve_name": "INR-GSEC",
+      "quote": {"clean_price": 101250.0},
+      "demand": {
+        "target_supply": 650.0,
+        "tranches": [
+          {"name": "QIB-Insurers", "model": "Logistic", "q_max": 550.0, "steepness": 0.22, "mid_price": 101.5},
+          {"name": "Retail-HNI", "model": "Linear", "alpha": 950.0, "beta": 6.5}
+        ]
+      }
+    },
+    {
+      "id": "UST-425-2035",
+      "isin": "US912828YV68",
+      "issuer": "US Treasury",
+      "currency": "USD",
+      "type": "Fixed",
+      "face_value": 1000.0,
+      "issue_date": "2025-02-15",
+      "maturity_date": "2035-02-15",
+      "coupon_rate": 0.0425,
+      "frequency": 2,
+      "day_count": "ACT/ACT (ICMA)",
+      "business_day_conv": "Following",
+      "calendar": "SIFMA-US",
+      "curve_name": "USD-SOFR",
+      "quote": {"z_spread": 0.0012},
+      "demand": {
+        "model": "Logistic",
+        "q_max": 1200.0,
+        "steepness": 0.18,
+        "mid_price": 100.0,
+        "target_supply": 550.0
+      }
+    },
+    {
+      "id": "ZCB-STRIPS-2031",
+      "isin": "IN002026ZCB1",
+      "issuer": "NABARD",
+      "currency": "INR",
+      "type": "ZeroCoupon",
+      "face_value": 1000.0,
+      "issue_date": "2026-01-01",
+      "maturity_date": "2031-01-01",
+      "coupon_rate": 0.0,
+      "frequency": 0,
+      "day_count": "ACT/365F",
+      "business_day_conv": "ModifiedFollowing",
+      "calendar": "RBI-MUMBAI",
+      "curve_name": "INR-GSEC",
+      "quote": {"yield": 0.0720}
+    },
+    {
+      "id": "FRN-SOFR-2028",
+      "isin": "US0000FRN281",
+      "issuer": "Global Corp",
+      "currency": "USD",
+      "type": "FRN",
+      "face_value": 1000.0,
+      "issue_date": "2025-03-31",
+      "maturity_date": "2028-03-31",
+      "coupon_rate": 0.0,
+      "frequency": 4,
+      "day_count": "ACT/360",
+      "business_day_conv": "ModifiedFollowing",
+      "calendar": "SIFMA-US",
+      "end_of_month": true,
+      "curve_name": "USD-SOFR",
+      "frn": {
+        "index_name": "USD-SOFR-3M",
+        "spread_bps": 145.0,
+        "current_index_rate": 0.0435,
+        "floor_rate": 0.0300,
+        "cap_rate": 0.0850
+      },
+      "quote": {"z_spread": 0.0045}
+    },
+    {
+      "id": "STEPUP-INFRA-2030",
+      "isin": "INE999S01029",
+      "issuer": "PowerGrid Corp",
+      "currency": "INR",
+      "type": "StepUp",
+      "face_value": 1000.0,
+      "issue_date": "2024-04-01",
+      "maturity_date": "2030-04-01",
+      "coupon_rate": 0.0725,
+      "frequency": 2,
+      "day_count": "ACT/ACT (ISDA)",
+      "business_day_conv": "ModifiedFollowing",
+      "calendar": "RBI-MUMBAI",
+      "curve_name": "INR-GSEC",
+      "step_ups": [
+        {"effective_date": "2026-04-01", "rate": 0.0775},
+        {"effective_date": "2028-04-01", "rate": 0.0840}
+      ],
+      "quote": {"yield": 0.0790}
+    },
+    {
+      "id": "AMORT-SINK-2029",
+      "isin": "INE777A01033",
+      "issuer": "NHAI",
+      "currency": "INR",
+      "type": "Amortizing",
+      "face_value": 1000.0,
+      "issue_date": "2025-01-15",
+      "maturity_date": "2029-01-15",
+      "coupon_rate": 0.0780,
+      "frequency": 2,
+      "day_count": "30/360 (US)",
+      "business_day_conv": "Following",
+      "calendar": "RBI-MUMBAI",
+      "curve_name": "INR-GSEC",
+      "amortizations": [
+        {"date": "2027-01-15", "principal_pct": 0.25},
+        {"date": "2028-01-15", "principal_pct": 0.25}
+      ],
+      "quote": {"yield": 0.0760}
+    },
+    {
+      "id": "GILT-EXDIV-2032",
+      "isin": "GB00EXDIV321",
+      "issuer": "UK Debt Management Office",
+      "currency": "GBP",
+      "type": "Fixed",
+      "face_value": 100.0,
+      "issue_date": "2022-04-20",
+      "maturity_date": "2032-04-20",
+      "coupon_rate": 0.0350,
+      "frequency": 2,
+      "day_count": "ACT/ACT (ICMA)",
+      "business_day_conv": "ModifiedFollowing",
+      "calendar": "WEEKEND_ONLY",
+      "ex_dividend_days": 7,
+      "quote": {"yield": 0.0320}
+    }
+  ]
+}
